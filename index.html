@@ -463,7 +463,7 @@ function addVisual(src,cap,cls){return;
 }
 const openDocs=[];const allDocs=[];
 function wrapDoc(d,title){
- if(allDocs.some(x=>x.title===title)){d.remove();return;}
+ if(!['保健室来室記録','転校手続き書類','地方紙 社会面（2016年2月13日）','補聴器 仕様書','削除予約確認','卒業文集 原稿用紙','机の陰から撮影された映像'].includes(title)||allDocs.some(x=>x.title===title)){d.remove();return;}
  const w=document.createElement('div');w.className='docwrap'+(title==='机の陰から撮影された映像'?'':' collapsed');
  const b=document.createElement('button');b.className='docbtn';b.type='button';b.textContent='資料を閉じる：'+title;
  const body=document.createElement('div');body.className='docbody';
@@ -570,7 +570,7 @@ thread.appendChild(d);
 function advance(){
 if(i<S.length&&S[i].blackout&&!window.__blacked){
  window.__blacked=true;controls.innerHTML='';
- const bo=document.getElementById('blackout');bo.classList.add('on');setTimeout(()=>document.getElementById('liveBadge').classList.add('on'),2600);
+ const bo=document.getElementById('blackout');bo.classList.add('on');thread.innerHTML='';document.getElementById('docRail').innerHTML='';allDocs.length=0;openDocs.length=0;pendingDocs.length=0;commentCount=0;setTimeout(()=>document.getElementById('liveBadge').classList.add('on'),2600);
  setTimeout(()=>{i++;while(i<S.length&&(S[i].chapter||S[i].evidence)){appendScene(S[i]);i++;}
   bo.classList.remove('on');renderControls();
   setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),60);
