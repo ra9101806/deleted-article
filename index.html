@@ -200,7 +200,7 @@ body.back #docRail button:hover,body.back #docRail button:focus-visible{backgrou
 <div class="chead">コメント</div>
 <div id="commentBox"><div class="row"><span class="avatar">図</span><input type="text" placeholder="コメントする" aria-label="コメントする"></div><div class="btns"><button class="circle" type="button" aria-label="キャンセル">×</button><button class="circle send" type="button" id="startArrow" aria-label="書き込む">↑</button></div></div>
 <div id="thread"></div></main>
-<button id="docListBtn" type="button">資料</button><div id="docRail"></div><div id="docPanel"><div class="sheet"><button class="close" type="button" id="docClose">×</button><h2>資料</h2><div id="docItems"></div><div id="docView"></div></div></div><div id="blackout"></div><div id="liveBadge"><span class="dot"></span><span>LIVE　音声入力中</span><span class="bars"><i></i><i></i><i></i><i></i></span></div><div class="controls" id="controls"></div>
+<button id="docListBtn" type="button" style="display:none">資料</button><div id="docRail"></div><div id="docPanel"><div class="sheet"><button class="close" type="button" id="docClose">×</button><h2>資料</h2><div id="docItems"></div><div id="docView"></div></div></div><div id="blackout"></div><div id="liveBadge"><span class="dot"></span><span>LIVE　音声入力中</span><span class="bars"><i></i><i></i><i></i><i></i></span></div><div class="controls" id="controls"></div>
 <script>
 const C=(n,t,b,like,s,imp,log)=>({n,t,b,like,s,imp,log});
 const S=[
@@ -468,7 +468,7 @@ function wrapDoc(d,title){
  const body=document.createElement('div');body.className='docbody';
  d.parentNode.insertBefore(w,d);body.appendChild(d);w.appendChild(b);w.appendChild(body);
  b.onclick=()=>{const c=w.classList.toggle('collapsed');b.textContent=(c?'資料を見る：':'資料を閉じる：')+title;};
- openDocs.push(w);allDocs.push({title:title,body:body});
+ openDocs.push(w);allDocs.push({title:title,body:body});document.getElementById('docListBtn').style.display='';
  const rail=document.getElementById('docRail');
  if(rail){const t=document.createElement('button');t.type='button';t.textContent=title;
   t.onclick=()=>{const panel=document.getElementById('docPanel'),items=document.getElementById('docItems'),view=document.getElementById('docView');
@@ -526,6 +526,13 @@ function addNewspaper(){
  d.innerHTML='<div class="np"><span>地方紙　社会面</span><span>2016年2月13日</span></div><h3>市立中学校で生徒が負傷<br>学校側「転校手続き中」</h3><div class="lead">市立中学校で10日放課後、清掃中に生徒が頭部を負傷し、病院に搬送された。学校側は「些細な転倒」と説明し、翌日から生徒は登校していない。保護者への説明や保健室の対応記録については「確認中」としている。市教育委員会は、事実関係を調査すると発表した。なお、生徒の転出先については明らかにされていない。</div>';
  thread.appendChild(d);wrapDoc(d,'地方紙 社会面（2016年2月13日）');
 }
+
+let commentCount=0;const pendingDocs=[];let docBypass=false;
+const _addDoc=addDoc,_addFloorPlan=addFloorPlan,_addNewspaper=addNewspaper;
+addDoc=function(...a){if(docBypass)return _addDoc(...a);pendingDocs.push(()=>_addDoc(...a));};
+addFloorPlan=function(){if(docBypass)return _addFloorPlan();pendingDocs.push(()=>_addFloorPlan());};
+addNewspaper=function(){if(docBypass)return _addNewspaper();pendingDocs.push(()=>_addNewspaper());};
+function releaseDoc(){if(commentCount>=6&&(commentCount-6)%4===0&&pendingDocs.length){docBypass=true;pendingDocs.shift()();docBypass=false;}}
 function addPart(no,ttl,desc,back){
  const d=document.createElement('section');d.className='part'+(back?' back':'');
  
@@ -573,7 +580,7 @@ while(i<S.length&&(S[i].chapter||S[i].evidence||S[i].chapterImage)){appendScene(
 if(i>=S.length){renderControls();return;}
 const s=S[i];
 if(s.choice){renderControls();setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),60);return;}
-collapseDocs();appendScene(s);if(s.s==='chime')play('chime',s);if(document.body.classList.contains('back'))setHeart(s.imp?680:760,s.imp?.075:.06);else if(s.imp)setHeart(860,.06);i++;
+collapseDocs();appendScene(s);commentCount++;releaseDoc();if(s.s==='chime')play('chime',s);if(document.body.classList.contains('back'))setHeart(s.imp?680:760,s.imp?.075:.06);else if(s.imp)setHeart(860,.06);i++;
  if(s.imp&&i%17===0){const pool=[[IMG.classroom,'雨音だけが、急に大きく聞こえた。','small mono'],[IMG.library,'本の匂いと、書架の影。','small'],[IMG.hearing,'キィィィンという音。','small mono'],[IMG.dusk,'画面の光が、顔を照らす。','small warm'],[IMG.cleaning,'雑巾を絞る音。','small'],[IMG.hiddenDesks,'IMG_0418.JPG','hidden small'],[IMG.hiddenLibrary,'REC 00:07:45','hidden small'],[IMG.corridor,'廊下に、足音だけが残る。','hidden small']];const v=pool[visualCount%pool.length];addVisual(v[0],v[1],v[2]);}bar.style.width=Math.round(i/S.length*100)+'%';renderControls();
 setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),60);
 }
