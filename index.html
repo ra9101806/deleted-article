@@ -577,7 +577,7 @@ if(i<S.length&&S[i].blackout&&!window.__blacked){
  return;
 }
 while(i<S.length&&(S[i].chapter||S[i].evidence||S[i].chapterImage)){appendScene(S[i]);i++;}
-if(i>=S.length){renderControls();return;}
+if(i>=S.length){docBypass=true;while(pendingDocs.length)pendingDocs.shift()();docBypass=false;renderControls();return;}
 const s=S[i];
 if(s.choice){renderControls();setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),60);return;}
 collapseDocs();appendScene(s);commentCount++;releaseDoc();if(s.s==='chime')play('chime',s);if(document.body.classList.contains('back'))setHeart(s.imp?680:760,s.imp?.075:.06);else if(s.imp)setHeart(860,.06);i++;
