@@ -463,12 +463,13 @@ function addVisual(src,cap,cls){return;
 }
 const openDocs=[];const allDocs=[];
 function wrapDoc(d,title){
- const w=document.createElement('div');w.className='docwrap';
+ if(allDocs.some(x=>x.title===title)){d.remove();return;}
+ const w=document.createElement('div');w.className='docwrap'+(title==='机の陰から撮影された映像'?'':' collapsed');
  const b=document.createElement('button');b.className='docbtn';b.type='button';b.textContent='資料を閉じる：'+title;
  const body=document.createElement('div');body.className='docbody';
  d.parentNode.insertBefore(w,d);body.appendChild(d);w.appendChild(b);w.appendChild(body);
  b.onclick=()=>{const c=w.classList.toggle('collapsed');b.textContent=(c?'資料を見る：':'資料を閉じる：')+title;};
- openDocs.push(w);allDocs.push({title:title,body:body});document.getElementById('docListBtn').style.display='';
+ openDocs.push(w);allDocs.push({title:title,body:body});
  const rail=document.getElementById('docRail');
  if(rail){const t=document.createElement('button');t.type='button';t.textContent=title;
   t.onclick=()=>{const panel=document.getElementById('docPanel'),items=document.getElementById('docItems'),view=document.getElementById('docView');
