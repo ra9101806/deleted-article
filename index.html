@@ -569,7 +569,7 @@ function appendScene(s){
  }
 if(s.inner){const d=document.createElement('div');d.className='inner';d.textContent=s.inner;thread.appendChild(d);return;}
 if(s.evidence){addEvidence();return;}
-if(s.chapterImage){const d=document.createElement('section');d.className='chapterimg';d.innerHTML='<div class="rec">REC ●</div><img alt="隙間から撮影された、掃除をする学生たちと暗い教室"><div class="ts">2016/02/10 15:04</div>';d.querySelector('img').src=IMG.cleaning;thread.appendChild(d);return;}
+if(s.chapterImage){return;if(false){const d=document.createElement('section');d.className='chapterimg';d.innerHTML='<div class="rec">REC ●</div><img alt="隙間から撮影された、掃除をする学生たちと暗い教室"><div class="ts">2016/02/10 15:04</div>';d.querySelector('img').src=IMG.cleaning;thread.appendChild(d);return;}
 if(s.timepass){const d=document.createElement('div');d.className='cut';d.innerHTML='<div class="clock"></div>';d.querySelector('.clock').textContent=s.timepass[0];thread.appendChild(d);return;}
 if(s.end){const d=document.createElement('div');d.className='end';d.innerHTML='――――――――――<br><strong>この記事は削除されました。</strong><br>――――――――――<br><br>こちらが元の形です。<br><a href="https://note.com/gifted_swan480/n/n41ed59cea1a3" target="_blank" rel="noopener">この記事は削除されています。前編</a><br><a href="https://note.com/gifted_swan480/n/na2957389c8fd" target="_blank" rel="noopener">この記事は削除されています。後編</a>';thread.appendChild(d);return;}
 const d=document.createElement('article');d.className='comment'+(s.imp?' important':'')+(i>55?' voice':'');
@@ -589,13 +589,12 @@ if(i<S.length&&S[i].blackout&&!window.__blacked){
  window.__blacked=true;controls.innerHTML='';
  const bo=document.getElementById('blackout');bo.classList.add('on');thread.innerHTML='';document.getElementById('docRail').innerHTML='';allDocs.length=0;openDocs.length=0;pendingDocs.length=0;commentCount=0;setTimeout(()=>document.getElementById('liveBadge').classList.add('on'),2600);
  setTimeout(()=>{i++;while(i<S.length&&(S[i].chapter||S[i].evidence)){appendScene(S[i]);i++;}
-  bo.style.opacity='.88';
+  bo.style.opacity='1';
+  const vt=document.createElement('div');vt.id='voiceText';vt.style.cssText='position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:32px;color:#e8e8e8;font-size:20px;line-height:1.9;white-space:pre-wrap;text-align:left;pointer-events:none';document.body.appendChild(vt);
   let n=0;
-  const step=()=>{if(n>=3||i>=S.length||S[i].choice){bo.style.opacity='';bo.classList.remove('on');renderControls();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});return;}
+  const step=()=>{if(n>=3||i>=S.length||S[i].choice){vt.remove();bo.style.opacity='';bo.classList.remove('on');renderControls();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});return;}
    const sc=S[i];appendScene(sc);commentCount++;i++;n++;
-   const bodies=thread.querySelectorAll('.comment .body');const el=bodies[bodies.length-1];
-   if(el){const full=el.textContent;el.textContent='';let c=0;const iv=setInterval(()=>{c+=2;el.textContent=full.slice(0,c);window.scrollTo({top:document.body.scrollHeight});if(c>=full.length){clearInterval(iv);setTimeout(step,700);}},45);}
-   else setTimeout(step,700);};
+   const full=sc.b||'';vt.textContent='';let c=0;const iv=setInterval(()=>{c+=2;vt.textContent=full.slice(0,c);if(c>=full.length){clearInterval(iv);setTimeout(step,900);}},50);};
   step();
  },4200);
  return;
