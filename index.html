@@ -603,5 +603,5 @@ document.getElementById('docListBtn').onclick=()=>{
  panel.classList.add('on');
 };
 document.getElementById('docClose').onclick=()=>document.getElementById('docPanel').classList.remove('on');
-renderControls();
+renderControls();if(location.search.includes('last')){document.getElementById('opening')?.remove();document.getElementById('commentBox').style.display='none';i=S.length-2;advance();}
 </script></body></html>
