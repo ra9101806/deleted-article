@@ -569,7 +569,7 @@ function appendScene(s){
  }
 if(s.inner){const d=document.createElement('div');d.className='inner';d.textContent=s.inner;thread.appendChild(d);return;}
 if(s.evidence){addEvidence();return;}
-if(s.chapterImage){return;if(false){const d=document.createElement('section');d.className='chapterimg';d.innerHTML='<div class="rec">REC ●</div><img alt="隙間から撮影された、掃除をする学生たちと暗い教室"><div class="ts">2016/02/10 15:04</div>';d.querySelector('img').src=IMG.cleaning;thread.appendChild(d);return;}
+if(s.chapterImage){return;if(false){const d=document.createElement('section');d.className='chapterimg';d.innerHTML='<div class="rec">REC ●</div><img alt="隙間から撮影された、掃除をする学生たちと暗い教室"><div class="ts">2016/02/10 15:04</div>';d.querySelector('img').src=IMG.cleaning;thread.appendChild(d);return;}}
 if(s.timepass){const d=document.createElement('div');d.className='cut';d.innerHTML='<div class="clock"></div>';d.querySelector('.clock').textContent=s.timepass[0];thread.appendChild(d);return;}
 if(s.end){const d=document.createElement('div');d.className='end';d.innerHTML='――――――――――<br><strong>この記事は削除されました。</strong><br>――――――――――<br><br>こちらが元の形です。<br><a href="https://note.com/gifted_swan480/n/n41ed59cea1a3" target="_blank" rel="noopener">この記事は削除されています。前編</a><br><a href="https://note.com/gifted_swan480/n/na2957389c8fd" target="_blank" rel="noopener">この記事は削除されています。後編</a>';thread.appendChild(d);return;}
 const d=document.createElement('article');d.className='comment'+(s.imp?' important':'')+(i>55?' voice':'');
