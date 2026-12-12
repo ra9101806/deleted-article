@@ -370,12 +370,7 @@ C('記録係','1分前','この一部始終は、私が責任を持って、発�
 let i=0,flags={},audio=null,rainGain=null,soundOn=true,master=null,heartTimer=null,heartRate=980,heartGain=.05;
 const thread=document.getElementById('thread'),controls=document.getElementById('controls'),bar=document.getElementById('bar');
 function ensureAudio(){if(audio)return;try{audio=new(window.AudioContext||window.webkitAudioContext)();const len=audio.sampleRate*2,buf=audio.createBuffer(1,len,audio.sampleRate),d=buf.getChannelData(0);for(let j=0;j<len;j++)d[j]=(Math.random()*2-1)*.32;const src=audio.createBufferSource();src.buffer=buf;src.loop=true;const f=audio.createBiquadFilter();f.type='lowpass';f.frequency.value=850;rainGain=audio.createGain();rainGain.gain.value=0;
-  master=audio.createGain();master.gain.value=.9;
-  const comp=audio.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=8;
-  master.connect(comp).connect(audio.destination);
-  const conv=audio.createConvolver();const irLen=audio.sampleRate*1.8,ir=audio.createBuffer(2,irLen,audio.sampleRate);
-  for(let ch=0;ch<2;ch++){const dd=ir.getChannelData(ch);for(let j=0;j<irLen;j++)dd[j]=(Math.random()*2-1)*Math.pow(1-j/irLen,2.6);}
-  conv.buffer=ir;const wet=audio.createGain();wet.gain.value=.35;master.connect(conv);conv.connect(wet).connect(comp);src.connect(f).connect(rainGain).connect(master||audio.destination);src.start();}catch(e){}}
+  master=audio.createGain();master.gain.value=1;master.connect(audio.destination);src.connect(f).connect(rainGain).connect(master);src.start();}catch(e){}}
 function tone(freq,dur,type,vol,delay){if(!audio||!soundOn)return;const at=audio.currentTime+(delay||0),o=audio.createOscillator(),g=audio.createGain();o.type=type||'sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol||.05,at+.03);g.gain.exponentialRampToValueAtTime(.0001,at+dur);const pan=audio.createStereoPanner?audio.createStereoPanner():null;if(pan){pan.pan.value=(Math.random()*1.4-.7);o.connect(g).connect(pan).connect(master||audio.destination);}else{o.connect(g).connect(master||audio.destination);}o.start(at);o.stop(at+dur+.05);}
 function noiseBurst(freq,dur,vol,type,delay){if(!audio||!soundOn)return;const at=audio.currentTime+(delay||0),len=Math.max(1,audio.sampleRate*dur),buf=audio.createBuffer(1,len,audio.sampleRate),d=buf.getChannelData(0);for(let j=0;j<len;j++)d[j]=(Math.random()*2-1)*(1-j/len);const src=audio.createBufferSource();src.buffer=buf;const f=audio.createBiquadFilter();f.type=type||'bandpass';f.frequency.value=freq;const g=audio.createGain();g.gain.value=vol||.04;src.connect(f).connect(g).connect(master||audio.destination);src.start(at);}
 function heartbeat(){
@@ -394,7 +389,7 @@ function heavyBell(freq,delay,vol){
  noiseBurst(900,1.2,vol*.35,'bandpass',delay);
 }
 function playSfx(k){ensureAudio();if(!audio)return;if(audio.state==='suspended')audio.resume();
- if(k==='rain'){if(rainGain)rainGain.gain.linearRampToValueAtTime(.16,audio.currentTime+.5);noiseBurst(2000,1.6,.06,'highpass',0);noiseBurst(1200,1.8,.05,'bandpass',.2);}
+ if(k==='rain'){if(rainGain)rainGain.gain.linearRampToValueAtTime(.35,audio.currentTime+.5);noiseBurst(2000,1.6,.06,'highpass',0);noiseBurst(1200,1.8,.05,'bandpass',.2);}
  if(k==='desk'||k==='deskback'){noiseBurst(380,1.4,.12,'bandpass',0);noiseBurst(160,1.5,.1,'lowpass',.1);tone(78,1.4,'sawtooth',.07,.15);}
  if(k==='howl'){tone(5200,1.2,'sine',.05,0);tone(6100,.9,'sine',.04,.3);}
  if(k==='fruit'){noiseBurst(300,.25,.16,'lowpass',0);tone(70,.5,'sine',.14,0);noiseBurst(900,.3,.06,'bandpass',.08);}
