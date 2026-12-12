@@ -215,7 +215,7 @@ body.back #docRail button:hover,body.back #docRail button:focus-visible{backgrou
 const el=document.getElementById('openingText');let c=0;
 const iv=setInterval(()=>{c++;el.textContent=lines.slice(0,c);if(c>=lines.length){clearInterval(iv);document.getElementById('openingDone').style.opacity='1';setTimeout(()=>{const o=document.getElementById('opening');o.style.transition='opacity 1.2s';o.style.opacity='0';setTimeout(()=>o.remove(),1300);},1400);}},55);})();
 </script>
-<div id="blackout"></div><div id="liveBadge"><span class="dot"></span><span>LIVE　音声入力中</span><span class="bars"><i></i><i></i><i></i><i></i></span></div><div class="controls" id="controls"></div>
+<div id="blackout"></div><div id="liveBadge"><span class="dot"></span><span>LIVE　音声入力</span><span class="bars"><i></i><i></i><i></i><i></i></span></div><div class="controls" id="controls"></div>
 <script>
 const C=(n,t,b,like,s,imp,log)=>({n,t,b,like,s,imp,log});
 const S=[
