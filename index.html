@@ -462,7 +462,7 @@ function addVisual(src,cap,cls){return;
 const openDocs=[];const allDocs=[];
 function wrapDoc(d,title){
  if(!['机の陰から撮影された映像','先生の論文'].includes(title)||allDocs.some(x=>x.title===title)){d.remove();return;}
- const w=document.createElement('div');w.className='docwrap'+(title==='机の陰から撮影された映像'?'':' collapsed');
+ const w=document.createElement('div');w.className='docwrap';
  const b=document.createElement('button');b.className='docbtn';b.type='button';b.textContent='資料を閉じる：'+title;
  const body=document.createElement('div');body.className='docbody';
  d.parentNode.insertBefore(w,d);body.appendChild(d);w.appendChild(b);w.appendChild(body);
@@ -554,7 +554,7 @@ if(s.evidence){addEvidence();return;}
 if(s.chapterImage){return;if(false){const d=document.createElement('section');d.className='chapterimg';d.innerHTML='<div class="rec">REC ●</div><img alt="隙間から撮影された、掃除をする学生たちと暗い教室"><div class="ts">2016/02/10 15:04</div>';d.querySelector('img').src=IMG.cleaning;thread.appendChild(d);return;}}
 if(s.timepass){const d=document.createElement('div');d.className='cut';d.innerHTML='<div class="clock"></div>';d.querySelector('.clock').textContent=s.timepass[0];thread.appendChild(d);return;}
 if(s.end){controls.innerHTML='';controls.style.display='none';const d=document.createElement('div');d.className='end';d.innerHTML='――――――――――<br><strong>この記事は削除されました。</strong><br>――――――――――';thread.appendChild(d);
-setTimeout(()=>{const bo=document.getElementById('blackout');bo.classList.add('on');
+setTimeout(()=>{document.getElementById('liveBadge').classList.remove('on');const bo=document.getElementById('blackout');bo.classList.add('on');
  setTimeout(()=>{const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:70;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#eee;font-size:18px';o.innerHTML='<div>元の記事はこちら</div><a style="color:#fff" href="https://note.com/gifted_swan480/n/n41ed59cea1a3" target="_blank" rel="noopener">この記事は削除されています。前編</a><a style="color:#fff" href="https://note.com/gifted_swan480/n/na2957389c8fd" target="_blank" rel="noopener">この記事は削除されています。後編</a><button onclick="location.reload()" style="margin-top:12px;background:none;border:1px solid #888;color:#eee;border-radius:999px;padding:8px 22px;font-size:15px;cursor:pointer">最初に戻る</button>';document.body.appendChild(o);},2000);},2000);
 return;}
 const d=document.createElement('article');d.className='comment'+(s.imp?' important':'')+(i>55?' voice':'');
