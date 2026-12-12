@@ -394,7 +394,7 @@ function heavyBell(freq,delay,vol){
  noiseBurst(900,1.2,vol*.35,'bandpass',delay);
 }
 function playSfx(k){ensureAudio();if(!audio)return;if(audio.state==='suspended')audio.resume();
- if(k==='rain'){if(rainGain)rainGain.gain.linearRampToValueAtTime(.09,audio.currentTime+.5);noiseBurst(2000,1.6,.06,'highpass',0);noiseBurst(1200,1.8,.05,'bandpass',.2);}
+ if(k==='rain'){if(rainGain)rainGain.gain.linearRampToValueAtTime(.16,audio.currentTime+.5);noiseBurst(2000,1.6,.06,'highpass',0);noiseBurst(1200,1.8,.05,'bandpass',.2);}
  if(k==='desk'||k==='deskback'){noiseBurst(380,1.4,.12,'bandpass',0);noiseBurst(160,1.5,.1,'lowpass',.1);tone(78,1.4,'sawtooth',.07,.15);}
  if(k==='howl'){tone(5200,1.2,'sine',.05,0);tone(6100,.9,'sine',.04,.3);}
  if(k==='fruit'){noiseBurst(300,.25,.16,'lowpass',0);tone(70,.5,'sine',.14,0);noiseBurst(900,.3,.06,'bandpass',.08);}
@@ -584,7 +584,7 @@ d.querySelector('.like').textContent=s.like?s.like.toLocaleString():'';
 thread.appendChild(d);
 }
 function advance(){
-if(window.__lockUntil&&Date.now()<window.__lockUntil)return;
+if(window.__lockUntil&&Date.now()<window.__lockUntil)return;ensureAudio();if(audio&&audio.state==='suspended')audio.resume();
 if(i<S.length&&S[i].blackout&&!window.__blacked){
  window.__blacked=true;controls.innerHTML='';
  const bo=document.getElementById('blackout');bo.classList.add('on');thread.innerHTML='';document.getElementById('docRail').innerHTML='';allDocs.length=0;openDocs.length=0;pendingDocs.length=0;commentCount=0;setTimeout(()=>document.getElementById('liveBadge').classList.add('on'),2600);
@@ -606,8 +606,8 @@ const s=S[i];
 if(s.choice){renderControls();setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),60);return;}
 collapseDocs();appendScene(s);commentCount++;releaseDoc();
 (function(){const t=s.b||'';window.__snd=window.__snd||{};
- const trig=[['rain',/雨/],['desk',/机を引|机を引き摺|机を動か/],['howl',/補聴器|キィ|ハウリング/],['fruit',/果物|果実/],['deskback',/机を戻/],['laugh',/笑い声|笑った|笑い/]];
- for(const [k,re] of trig){if(re.test(t)&&!window.__snd[k]){window.__snd[k]=1;playSfx(k);window.__lockUntil=Date.now()+2000;controls.style.opacity='.35';controls.style.pointerEvents='none';setTimeout(()=>{controls.style.opacity='';controls.style.pointerEvents='';},2000);break;}}})();if(s.s==='chime')play('chime',s);if(document.body.classList.contains('back'))setHeart(s.imp?680:760,s.imp?.075:.06);else if(s.imp)setHeart(860,.06);i++;
+ const trig=[['rain',/雨|./],['desk',/机を引|机を引き摺|机を動か/],['howl',/補聴器|キィ|ハウリング/],['fruit',/果物|果実/],['deskback',/机を戻/],['laugh',/笑い声|笑った|笑い/]];
+ for(const [k,re] of trig){if(re.test(t)&&(!window.__snd[k]||k==='desk'||k==='deskback')){window.__snd[k]=1;playSfx(k);window.__lockUntil=Date.now()+2000;controls.style.opacity='.35';controls.style.pointerEvents='none';setTimeout(()=>{controls.style.opacity='';controls.style.pointerEvents='';},2000);break;}}})();if(s.s==='chime')play('chime',s);if(document.body.classList.contains('back'))setHeart(s.imp?680:760,s.imp?.075:.06);else if(s.imp)setHeart(860,.06);i++;
  if(s.imp&&i%17===0){const pool=[[IMG.classroom,'雨音だけが、急に大きく聞こえた。','small mono'],[IMG.library,'本の匂いと、書架の影。','small'],[IMG.hearing,'キィィィンという音。','small mono'],[IMG.dusk,'画面の光が、顔を照らす。','small warm'],[IMG.cleaning,'雑巾を絞る音。','small'],[IMG.hiddenDesks,'IMG_0418.JPG','hidden small'],[IMG.hiddenLibrary,'REC 00:07:45','hidden small'],[IMG.corridor,'廊下に、足音だけが残る。','hidden small']];const v=pool[visualCount%pool.length];addVisual(v[0],v[1],v[2]);}bar.style.width=Math.round(i/S.length*100)+'%';renderControls();
 setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),60);
 }
