@@ -477,10 +477,7 @@ function wrapDoc(d,title){
    view.appendChild(body.cloneNode(true));panel.classList.add('on');};
   rail.appendChild(t);}
 }
-function collapseDocs(){
- openDocs.forEach(w=>{if(!w.classList.contains('collapsed')){w.classList.add('collapsed');const b=w.querySelector('.docbtn');b.textContent=b.textContent.replace('資料を閉じる：','資料を見る：');}});
- openDocs.length=0;
-}
+function collapseDocs(){}
 function addDoc(title,no,rows,note,stamp,dark){
  const d=document.createElement('section');d.className='doc'+(dark?' dark':'');
  let html='<div class="dh"><span class="dt"></span><span class="dno"></span></div><table>';
