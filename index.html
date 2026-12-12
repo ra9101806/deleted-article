@@ -195,7 +195,7 @@ body.back #docRail button:hover,body.back #docRail button:focus-visible{backgrou
 .controls .arrowBtn:active{transform:scale(.95)}
 @keyframes startBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.18)}}
 #startArrow{animation:startBlink 1.1s ease-in-out infinite}
-@media(max-width:600px){.comment .body{line-height:1.85;word-break:break-all}main{padding:0 10px}}#thread{padding-bottom:45vh}</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-VRHQ3QMWGT"></script>
+@media(max-width:600px){.comment .body{line-height:1.85;word-break:break-all}main{padding:0 10px}}#thread{padding-bottom:65vh}</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-VRHQ3QMWGT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VRHQ3QMWGT');</script>
 </head><body><main>
 <div class="notehead"><span class="logo">note</span><span class="acts"><span>検索</span><span class="login">ログイン</span></span></div>
@@ -585,11 +585,11 @@ if(i<S.length&&S[i].blackout&&!window.__blacked){
 while(i<S.length&&(S[i].chapter||S[i].evidence||S[i].chapterImage||S[i].choice)){if(!S[i].choice&&!S[i].evidence)appendScene(S[i]);i++;}
 if(i>=S.length){docBypass=true;while(pendingDocs.length)pendingDocs.shift()();docBypass=false;renderControls();return;}
 const s=S[i];
-if(s.choice){renderControls();setTimeout(()=>{const cs=thread.querySelectorAll('.comment');const last=cs[cs.length-1];if(last){const y=last.getBoundingClientRect().bottom+window.scrollY-window.innerHeight+220;window.scrollTo({top:y,behavior:'smooth'});}},60);return;}
+if(s.choice){renderControls();setTimeout(()=>{const cs=thread.querySelectorAll('.comment');const last=cs[cs.length-1];if(last){const y=last.getBoundingClientRect().bottom+window.scrollY-window.innerHeight+380;window.scrollTo({top:y,behavior:'smooth'});}},60);return;}
 collapseDocs();appendScene(s);commentCount++;releaseDoc();
 (function(){const t=s.b||'';if(t.includes('論文。先ほど'))showThesis();if(t.includes('その眼が、あの子を10年間'))addEvidence();})();if(document.body.classList.contains('back'))setHeart(s.imp?680:760,s.imp?.075:.06);else if(s.imp)setHeart(860,.06);i++;
  if(s.imp&&i%17===0){const pool=[[IMG.classroom,'雨音だけが、急に大きく聞こえた。','small mono'],[IMG.library,'本の匂いと、書架の影。','small'],[IMG.hearing,'キィィィンという音。','small mono'],[IMG.dusk,'画面の光が、顔を照らす。','small warm'],[IMG.cleaning,'雑巾を絞る音。','small'],[IMG.hiddenDesks,'IMG_0418.JPG','hidden small'],[IMG.hiddenLibrary,'REC 00:07:45','hidden small'],[IMG.corridor,'廊下に、足音だけが残る。','hidden small']];const v=pool[visualCount%pool.length];addVisual(v[0],v[1],v[2]);}bar.style.width=Math.round(i/S.length*100)+'%';renderControls();
-setTimeout(()=>{const cs=thread.querySelectorAll('.comment');const last=cs[cs.length-1];if(last){const y=last.getBoundingClientRect().bottom+window.scrollY-window.innerHeight+220;window.scrollTo({top:y,behavior:'smooth'});}},60);
+setTimeout(()=>{const cs=thread.querySelectorAll('.comment');const last=cs[cs.length-1];if(last){const y=last.getBoundingClientRect().bottom+window.scrollY-window.innerHeight+380;window.scrollTo({top:y,behavior:'smooth'});}},60);
 }
 window.__docSound=function(){if(!soundOn)return;ensureAudio();if(!audio)return;if(audio.state==='suspended')audio.resume();noiseBurst(2400,.12,.05,'highpass',0);noiseBurst(1200,.2,.04,'bandpass',.12);noiseBurst(700,.25,.03,'bandpass',.18);};
 
