@@ -209,7 +209,13 @@ body.back #docRail button:hover,body.back #docRail button:focus-visible{backgrou
 <div class="chead">コメント</div>
 <div id="commentBox"><div class="row"><span class="avatar">放</span><input type="text" placeholder="コメントする" aria-label="コメントする"></div><div class="btns"><button class="circle" type="button" aria-label="キャンセル">×</button><button class="circle send" type="button" id="startArrow" aria-label="書き込む">↑</button></div></div>
 <div id="thread"></div></main>
-<button id="docListBtn" type="button" style="display:none">資料</button><div id="docRail"></div><div id="docPanel"><div class="sheet"><button class="close" type="button" id="docClose">×</button><h2>資料</h2><div id="docItems"></div><div id="docView"></div></div></div><div id="blackout"></div><div id="liveBadge"><span class="dot"></span><span>LIVE　音声入力中</span><span class="bars"><i></i><i></i><i></i><i></i></span></div><div class="controls" id="controls"></div>
+<button id="docListBtn" type="button" style="display:none">資料</button><div id="docRail"></div><div id="docPanel"><div class="sheet"><button class="close" type="button" id="docClose">×</button><h2>資料</h2><div id="docItems"></div><div id="docView"></div></div></div><div id="opening" style="position:fixed;inset:0;z-index:80;background:#fff;color:#222;display:flex;align-items:center;justify-content:center;padding:32px"><div style="max-width:560px;width:100%"><div style="font-size:13px;color:#888;margin-bottom:18px">放課後の記録　下書き</div><div id="openingText" style="font-size:19px;line-height:2;white-space:pre-wrap;min-height:220px"></div><div id="openingDone" style="opacity:0;transition:opacity 1s;color:#888;font-size:14px;margin-top:24px">公開しました。</div></div></div>
+<script>
+(function(){const lines='あの日の放課後、教室で何があったのか。\n「転校」という言葉で蓋をされたまま、十年が過ぎた。\n\n覚えている人は、コメントをください。\nあの音を、もう一度、聞かせてください。';
+const el=document.getElementById('openingText');let c=0;
+const iv=setInterval(()=>{c++;el.textContent=lines.slice(0,c);if(c>=lines.length){clearInterval(iv);document.getElementById('openingDone').style.opacity='1';setTimeout(()=>{const o=document.getElementById('opening');o.style.transition='opacity 1.2s';o.style.opacity='0';setTimeout(()=>o.remove(),1300);},1400);}},55);})();
+</script>
+<div id="blackout"></div><div id="liveBadge"><span class="dot"></span><span>LIVE　音声入力中</span><span class="bars"><i></i><i></i><i></i><i></i></span></div><div class="controls" id="controls"></div>
 <script>
 const C=(n,t,b,like,s,imp,log)=>({n,t,b,like,s,imp,log});
 const S=[
