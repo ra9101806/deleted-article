@@ -571,7 +571,7 @@ thread.appendChild(d);
 function advance(){
 if(window.__lockUntil&&Date.now()<window.__lockUntil)return;ensureAudio();if(audio&&audio.state==='suspended')audio.resume();
 if(i<S.length&&S[i].blackout&&!window.__blacked){
- window.__blacked=true;controls.innerHTML='';
+ window.__blacked=true;controls.innerHTML='';document.querySelector('h1').textContent='この記事は削除されています。';const nt=document.querySelector('.notice');nt.style.textAlign='center';nt.innerHTML='<strong>この記事は削除されています。</strong><br>現在、作者と購入者のみ閲覧可能です。';
  const bo=document.getElementById('blackout');bo.classList.add('on');thread.innerHTML='';document.getElementById('docRail').innerHTML='';allDocs.length=0;openDocs.length=0;pendingDocs.length=0;commentCount=0;setTimeout(()=>document.getElementById('liveBadge').classList.add('on'),2600);
  setTimeout(()=>{i++;while(i<S.length&&(S[i].chapter||S[i].evidence)){appendScene(S[i]);i++;}
   bo.style.opacity='1';
